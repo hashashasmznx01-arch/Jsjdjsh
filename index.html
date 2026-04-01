@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>⚠️ تحذير ⚠️</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: red;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+#text {
+    font-size: 2.5em;
+}
+</style>
+</head>
+<body>
+
+<div id="text">...</div>
+
+<audio id="alarm" loop>
+  <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<script>
+const text = document.getElementById("text");
+const alarm = document.getElementById("alarm");
+
+// دالة الاهتزاز (يشتغل فقط على الهواتف)
+function vibratePhone() {
+    if (navigator.vibrate) {
+        navigator.vibrate([300, 200, 300, 200, 500]);
+    }
+}
+
+// المرحلة 1
+setTimeout(() => {
+    text.innerHTML = "⚠️ تم اختراق جهازك ⚠️";
+    vibratePhone();
+}, 1000);
+
+// المرحلة 2 (تشغيل الإنذار + اهتزاز)
+setTimeout(() => {
+    alarm.play().catch(()=>{});
+    vibratePhone();
+}, 2500);
+
+// المرحلة 3 (بدء العد التنازلي)
+setTimeout(() => {
+    text.innerHTML = "جاري حذف البيانات...";
+    vibratePhone();
+}, 3500);
+
+setTimeout(() => {
+    text.innerHTML = "3";
+    vibratePhone();
+}, 4500);
+
+setTimeout(() => {
+    text.innerHTML = "2";
+    vibratePhone();
+}, 5500);
+
+setTimeout(() => {
+    text.innerHTML = "1";
+    vibratePhone();
+}, 6500);
+
+// المرحلة 4 (النهاية)
+setTimeout(() => {
+    alarm.pause();
+    text.innerHTML = "😂 مزحة! لا تخاف";
+}, 8000);
+</script>
+
+</body>
+</html>
